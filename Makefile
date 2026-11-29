@@ -80,6 +80,9 @@ docs: uv-installed ## Build and serve documentation
 
 .PHONY: sync
 sync: ## Sync from template repository
+	@if ! git remote get-url template >/dev/null 2>&1; then \
+		git remote add template https://github.com/xdslproject/xdsl-template; \
+	fi
 	git fetch template
 	git read-tree -m -u $(cat .template-sync-point) HEAD template/main
 	git checkout --merge

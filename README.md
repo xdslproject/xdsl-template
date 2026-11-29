@@ -59,6 +59,22 @@ To run this command you will need to have a file `.template-sync-point` which re
 the last commit of the template you have pulled in changes from. `make sync` will then
 keep this file up to date. After running this, fix any merge conflicts and commit.
 
+### Publish to PyPI
+
+The [publishing workflow](.github/workflows/pythonpublish.yml) builds and uploads
+your package when you publish a GitHub release. To set it up for your project:
+
+1. Customize the package name and metadata in `pyproject.toml` as described above.
+2. Create a GitHub Actions [environment named `pypi`](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+3. Configure a PyPI Trusted Publisher for a [new project](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+   or an [existing project](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
+   Use your repository owner and name, workflow filename `pythonpublish.yml`, and
+   environment name `pypi`. For a new project, use the `project.name` from
+   `pyproject.toml` as the PyPI project name. No API token secret is needed.
+4. [Publish a GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+   with a version tag such as `v0.1.0`. The package version is derived from the tag
+   by [hatch-vcs](https://github.com/ofek/hatch-vcs). Pushing a tag alone does not trigger publishing.
+
 ## Example project structure
 
 ```text

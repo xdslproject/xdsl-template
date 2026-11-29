@@ -83,7 +83,7 @@ sync: ## Sync from template repository
 	git fetch template
 	git read-tree -m -u $(cat .template-sync-point) HEAD template/main
 	git checkout --merge
-        git rev-parse template/main > .template-sync-point
+	git rev-parse template/main > .template-sync-point
 
 .PHONY: clean-caches
 clean-caches: ## Delete various cashes

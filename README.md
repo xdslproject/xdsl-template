@@ -55,7 +55,9 @@ When the template has updates, sync them into your project:
 make sync
 ```
 
-This runs `uvx sync-template sync`.
+To run this command you will need to have a file `.template-sync-point` which records
+the last commit of the template you have pulled in changes from. `make sync` will then
+keep this file up to date. After running this, fix any merge conflicts and commit.
 
 ## Example project structure
 

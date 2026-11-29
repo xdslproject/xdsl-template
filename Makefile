@@ -79,8 +79,11 @@ docs: uv-installed ## Build and serve documentation
 	uv run mkdocs build
 
 .PHONY: sync
-sync:
-	uvx sync-template sync ## sync repository to xdsl-template
+sync: ## Sync from template repository
+	git fetch template
+	git read-tree -m -u $(cat .template-sync-point) HEAD template/main
+	git checkout --merge
+        git rev-parse template/main > .template-sync-point
 
 .PHONY: clean-caches
 clean-caches: ## Delete various cashes

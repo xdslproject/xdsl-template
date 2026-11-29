@@ -56,9 +56,8 @@ make sync
 ```
 
 To run this command you will need to have a file `.template-sync-point` which records
-the last commit of the template you have pulled in changs from. `make sync` will then
-keep this file up to date. The script also assumes that the template is available at a
-remote named "template". After running this, fix any merge conflicts and commit.
+the last commit of the template you have pulled in changes from. `make sync` will then
+keep this file up to date. After running this, fix any merge conflicts and commit.
 
 ## Example project structure
 

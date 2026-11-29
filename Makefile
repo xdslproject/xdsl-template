@@ -84,8 +84,7 @@ sync: ## Sync from template repository
 		git remote add template https://github.com/xdslproject/xdsl-template; \
 	fi
 	git fetch template
-	git read-tree -m -u $(cat .template-sync-point) HEAD template/main
-	git checkout --merge
+	git merge-recursive $$(cat .template-sync-point) -- HEAD template/main
 	git rev-parse template/main > .template-sync-point
 
 .PHONY: clean-caches
